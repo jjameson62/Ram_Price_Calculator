@@ -40,13 +40,6 @@ def calculate_price():  # Define what happens when the Calculate Price button is
     except ValueError:  # Handle a field that cannot be converted to a whole number
         messagebox.showerror("Error", "Please enter valid numbers for all fields")  # Tell the user that every input field needs a valid number
         return  # Stop this button callback without calculating a price
-    
-    # total = calculator.total_price(  # Begin a call to the calculator and store its returned total
-    #     ddr=f"DDR{ddr}",  # Convert the selected number, such as 4, to the dictionary key DDR4
-    #     speed=speed,  # Pass the entered speed to the calculator speed parameter
-    #     gb=gb,  # Pass the entered capacity to the calculator gb parameter
-    #     year=year,  # Pass the entered manufacturing year to the calculator year parameter
-    # )
 
     try:
         total = calculator.total_price(  # Begin a call to the calculator and store its returned total
@@ -119,6 +112,9 @@ ddr5_btn.grid(row=0,column=2, sticky="ew")  # Place DDR5 third and stretch it ho
 calculate_btn=tk.Button(root,text="Calculate Price",command=lambda:calculate_price())  # Create a button that runs the calculation callback when clicked
 calculate_btn.grid(row=10,column=1)  # Place the Calculate Price button below the input boxes
 
+#Export to CSV button
+export_btn = tk.Button(root, text="Export to CSV", command=lambda: calculator.write_csv(f"DDR{ddr}", int(speed_LabelValue.get()), int(gb_LabelValue.get()), int(year_LabelValue.get())))  # Create a button that runs the export callback when clicked
+export_btn.grid(row=10, column=2)  # Place the Export to CSV button
 
 
 #Exit button

@@ -1,5 +1,6 @@
 #Estimate RAM prices using sample base prices and yearly depreciation at a rate of 10% per year
 #The ram is deifned with their default "prices" the "released_year" and the "speed_range"
+import csv  #import the csv module to read and write data in CSV format
 from tkinter import messagebox  #from the tkinter module, import ttk and messagebox functions alowing us to display and output text.
 #Create a class to calculate the price
 class calculate_price:  # Define a class that groups RAM price data, validation, and calculations
@@ -8,7 +9,7 @@ class calculate_price:  # Define a class that groups RAM price data, validation,
     current_year = 2026  
     # Defines starting price per GB
     prices = {  
-        "DDR3": 3.83, #3.83 $ in 2007 
+        "DDR3": 5.27, #3.83 $ in 2007 
         "DDR4": 7.81, #7.81 $ in 2016 
         "DDR5": 21.25, #21.25 in 2020 
     } 
@@ -35,7 +36,7 @@ class calculate_price:  # Define a class that groups RAM price data, validation,
     def validate(self, ddr, speed, gb, year):  # Define a method that checks the supplied RAM details before pricing
         self.ram_speed(ddr, speed)  # Check the generation and speed by calling the speed multiplier method
         if gb <= 0:  # Check whether the capacity is zero or negative
-            raise ValueError("Capacity must be a positive number of GB.")  # Reject a capacity that is not greater than zero
+            raise ValueError("Capacity must be a positive number of GB.")  # Reject a value that is not greater than zero
 
         current_year = self.current_year  # Read the calculator reference year into a local variable
         first_year = self.release_years[ddr]  # Look up the earliest manufacturing year for the selected generation
@@ -74,3 +75,9 @@ class calculate_price:  # Define a class that groups RAM price data, validation,
         age = self.current_year - year  # Subtract the manufacturing year from the reference year to find the age
         return round(gb * self.base(ddr) * self.ram_speed(ddr, speed) * 0.90 ** age, 2, ) #Calculate 10 percent depreciation while keeping 90 percent value every year
         
+        #write the calculated values to a csv file
+    def write_csv(self, ddr, speed, gb, year): # Define a method that writes the RAM details and calculated price to a CSV file
+        total_price = self.total_price(ddr, speed, gb, year)  # Calculate the total price for the RAM
+        with open("report.csv", "w", newline="") as file:  # Open the CSV file in append mode
+            writer = csv.writer(file)  # Create a CSV writer object
+            writer.writerow([f"~~~~Ram Report~~~~\n DDR version: {ddr}\n Speed: {speed}\n GB: {gb}\n Year: {year}\n Total Price: {total_price}"])  # Write a row with the RAM details and total price
