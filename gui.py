@@ -1,5 +1,4 @@
 import tkinter as tk #import the tkinter module with the alias tk in our script
-
 root=tk.Tk() # initalizes the main application window, refered to as root
 from tkinter import messagebox  #from the tkinter module, import ttk and messagebox functions alowing us to display and output text.
 root.title('Ram Calculator') # main window (root) title is set to 'Circle Circumference Calculator'
@@ -51,14 +50,14 @@ def calculate_price():  # Define what happens when the Calculate Price button is
     except ValueError as error: # try except block to add erros raised in 
         messagebox.showerror("Invalid input", str(error), parent=root) #show the error on the screen
         return # return if errors happen
-
+#convert the values to the total price per GB
     total_price_per_gb = calculator.total_price_per_gb(
         ddr=f"DDR{ddr}",  # Convert the selected number, such as 4, to the dictionary key DDR4
         speed=speed,  # Pass the entered speed to the calculator speed parameter
         gb=gb,  # Pass the entered capacity to the calculator gb parameter
         year=year,  # Pass the entered manufacturing year to the calculator year parameter
 
-    )  #convert the values
+    )  
     total_result.set(f"Total price: ${total:.2f}") # text formatting
     per_gb_result.set(f"Price per GB: ${total_price_per_gb:.2f}") # text formatting
        
@@ -112,7 +111,7 @@ ddr5_btn.grid(row=0,column=2, sticky="ew")  # Place DDR5 third and stretch it ho
 calculate_btn=tk.Button(root,text="Calculate Price",command=lambda:calculate_price())  # Create a button that runs the calculation callback when clicked
 calculate_btn.grid(row=10,column=1)  # Place the Calculate Price button below the input boxes
 
-#Export to CSV button
+#Export button
 export_btn = tk.Button(root, text="Export to CSV", command=lambda: calculator.write_csv(f"DDR{ddr}", int(speed_LabelValue.get()), int(gb_LabelValue.get()), int(year_LabelValue.get())))  # Create a button that runs the export callback when clicked
 export_btn.grid(row=10, column=2)  # Place the Export to CSV button
 
