@@ -5,8 +5,8 @@ PURPOSE:
 
 GROUP MEMBERS:
     Aleks  – GUI and integration
-    Gordon  – Price calculations
-    Jared – RAM information and validation
+    Gordon  – RAM information and validation
+    Jared – Price calculations
 
 INPUTS:
     Manufacturing year
